@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "School_Project_PowerBI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "502860d4-353e-46b9-b454-d38a12ec7401"
+  }
+}

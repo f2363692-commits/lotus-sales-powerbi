@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "Chart_RegionRevenue",
+  "position": {
+    "x": 890,
+    "y": 158,
+    "width": 380,
+    "height": 210,
+    "z": 0,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customers"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_customers.region",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "إجمالي الإيرادات"
+                }
+              },
+              "queryRef": "fact_orders.إجمالي الإيرادات"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

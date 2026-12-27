@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "Slicer_Region",
+  "position": {
+    "x": 840,
+    "y": 10,
+    "width": 200,
+    "height": 55,
+    "z": 0,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customers"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_customers.region",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

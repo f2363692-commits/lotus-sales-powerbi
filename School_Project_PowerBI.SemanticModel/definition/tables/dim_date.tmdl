@@ -1,0 +1,141 @@
+table dim_date
+	lineageTag: 074ede55-e716-4f35-9a3d-bc9ca710acce
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b4d6ef9d-496e-4f94-ae71-6e9c211a1be8
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13f1483b-3cbd-4008-8e85-78831272ef98
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 57417ab1-9747-4891-9df1-421e95f69504
+			defaultHierarchy: LocalDateTable_a4894c36-551c-4af9-a649-579fd9a6040a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: de8bfdc1-f222-486d-ba88-7c7267cb4235
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: ed924c12-23d2-4a82-bbc1-3ec42b6c0e6c
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: e991c4b8-677a-49d8-bb41-5ea7ad2bb3a2
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: dcb27419-6ddf-4aff-9cb5-b9fb3a79b562
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: 65537cab-247f-442c-88e7-04fc81c7f0ba
+		summarizeBy: none
+		sourceColumn: quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1254ce6a-95e6-4341-933b-595ab2095d5d
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: a8d9b751-636d-4805-96fd-05c4d6bf5b80
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 3c2cee3e-647d-4272-9ac5-4410dac9d76d
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: e68a44ad-b096-4d59-a882-1721e2bcba11
+		summarizeBy: sum
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5538928b-1580-40c0-b0da-56b150f51d86
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_ramadan
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c4944b8-877f-4e0a-b35b-a68df29849c4
+		summarizeBy: sum
+		sourceColumn: is_ramadan
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "dim_date.csv")),
+				    #"dim_date csv" = #"Filtered Rows"{[Name="dim_date.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"dim_date csv",[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date_id", Int64.Type}, {"full_date", type date}, {"day", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"quarter", Int64.Type}, {"quarter_name", type text}, {"year", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"is_weekend", Int64.Type}, {"week_of_year", Int64.Type}, {"is_ramadan", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

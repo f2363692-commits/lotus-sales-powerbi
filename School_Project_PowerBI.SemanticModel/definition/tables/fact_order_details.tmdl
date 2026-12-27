@@ -1,0 +1,109 @@
+table fact_order_details
+	lineageTag: 4654b98b-7d74-4054-a833-da6a46239a5b
+
+	column detail_id
+		dataType: string
+		lineageTag: 942d16ef-3e63-4ca4-ac58-e900c36961ce
+		summarizeBy: none
+		sourceColumn: detail_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 1e215eff-623f-468f-85cd-671e17fcd618
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 9d1e0165-c56d-4931-80a0-46b3cf10cb6b
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 33fe2057-bbd0-47e9-bb0f-8f4d32bb75d0
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a03c21c-8706-4af5-aa25-65c8dfb6b225
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 01f832c9-031e-4b48-8844-8a0e268f5606
+		summarizeBy: sum
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column selling_price
+		dataType: double
+		lineageTag: 263ec0f1-cde7-4a47-a3bd-30680a052eba
+		summarizeBy: sum
+		sourceColumn: selling_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: e97364a0-5797-4c1f-87b1-b8a202b28777
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_total_revenue
+		dataType: double
+		lineageTag: 103767fc-41e8-4f7a-9484-444a8c3ca158
+		summarizeBy: sum
+		sourceColumn: line_total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_total_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 557690ec-41b1-426d-bf16-8c6a8f1d9e6d
+		summarizeBy: sum
+		sourceColumn: line_total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_order_details = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "fact_order_details.csv")),
+				    #"fact_order_details csv" = #"Filtered Rows"{[Name="fact_order_details.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"fact_order_details csv",[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"detail_id", type text}, {"order_id", type text}, {"product_id", type text}, {"quantity", Int64.Type}, {"unit_price", Int64.Type}, {"discount_pct", Int64.Type}, {"selling_price", type number}, {"unit_cost", Int64.Type}, {"line_total_revenue", type number}, {"line_total_cost", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

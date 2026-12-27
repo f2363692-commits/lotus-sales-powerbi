@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "b908a1f416cb540c46a5",
+    "Page_EgyptMap",
+    "Page_SalesProducts",
+    "Page_ReturnsQuality",
+    "Page_CustomerGeographic",
+    "Page_EmployeesStaff"
+  ],
+  "activePageName": "Page_EgyptMap"
+}

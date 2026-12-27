@@ -1,0 +1,32 @@
+expression DatasetFolder = "C:\Data\Lotus dataset" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f0f2c1e-5a55-4a0e-9d5c-2c5b1f4c9a71
+
+	annotation PBI_ResultType = Text
+
+expression 'Lotus dataset' =
+		let
+		    Source = Folder.Files(DatasetFolder)
+		in
+		    Source
+	lineageTag: f3173418-c283-472b-bf00-94c12fa84032
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression fact_orders_2024 =
+		let
+		    Source = #"Lotus dataset",
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "fact_orders_2024.csv")),
+		    #"fact_orders_2024 csv" = #"Filtered Rows"{[Name="fact_orders_2024.csv"]}[Content],
+		    #"Imported CSV" = Csv.Document(#"fact_orders_2024 csv",[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+		    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_date", type date}, {"date_id", Int64.Type}, {"customer_id", type text}, {"store_id", Int64.Type}, {"employee_id", type text}, {"payment_method", type text}, {"order_status", type text}, {"total_revenue", type number}, {"total_cost", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 634c737d-a4e4-489f-84e9-48f475c1021a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "Table_GeoAnalytics",
+  "position": {
+    "x": 800,
+    "y": 430,
+    "width": 470,
+    "height": 280,
+    "z": 0,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customers"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "dim_customers.city"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_customers"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "dim_customers.region"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "إجمالي الطلبات"
+                }
+              },
+              "queryRef": "fact_orders.إجمالي الطلبات"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "إجمالي الإيرادات"
+                }
+              },
+              "queryRef": "fact_orders.إجمالي الإيرادات"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "إجمالي الأرباح"
+                }
+              },
+              "queryRef": "fact_orders.إجمالي الأرباح"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "هامش الربح %"
+                }
+              },
+              "queryRef": "fact_orders.هامش الربح %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

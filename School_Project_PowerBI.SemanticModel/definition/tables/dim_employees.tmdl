@@ -1,0 +1,94 @@
+table dim_employees
+	lineageTag: d523ca27-7cc9-40e7-a69b-7298e22279d4
+
+	column employee_id
+		dataType: string
+		lineageTag: 3f4ec22d-fabe-4795-891c-10994770f785
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 2f7db928-a3ab-48e4-b9c0-dd3eea26a9d3
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: c4259961-7153-4b17-97a4-27897ef78ece
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: c71595d4-4bc9-4da5-a096-a1e8b1cdad0e
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 9139ad71-a1b9-44e1-8423-3965f2d92609
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 94815e0b-35a8-4015-bb83-d53ad2ddc31b
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cc3ade93-24e9-4902-bf30-d943e5cb6b26
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: d51f4acd-3420-48cc-9672-602476e7c77a
+			defaultHierarchy: LocalDateTable_ab405bee-11eb-49b5-a937-2c3c33d43717.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column monthly_salary_egp
+		dataType: int64
+		formatString: 0
+		lineageTag: 09bb5b32-a243-4fa5-af6f-da9dd8d34f34
+		summarizeBy: sum
+		sourceColumn: monthly_salary_egp
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_employees = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "dim_employees.csv")),
+				    #"dim_employees csv" = #"Filtered Rows"{[Name="dim_employees.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"dim_employees csv",[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"employee_id", type text}, {"first_name", type text}, {"last_name", type text}, {"gender", type text}, {"role", type text}, {"store_id", Int64.Type}, {"hire_date", type date}, {"monthly_salary_egp", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

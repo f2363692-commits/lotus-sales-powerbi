@@ -1,0 +1,175 @@
+table dim_customers
+	lineageTag: bfffaecb-a879-4fcc-b1fd-a9fa4314e582
+
+	column customer_id
+		dataType: string
+		lineageTag: 66bb311b-2ac9-42f3-978f-82d81ad04ff7
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 694c7e35-c43c-4867-bee3-e8c11f2f0b1e
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 882f34a6-e148-4e09-9365-2eabc3cc0c1c
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 44c4857e-25d3-447b-b8ca-684c082d6f31
+		summarizeBy: none
+		sourceColumn: birth_date
+
+		variation Variation
+			isDefault
+			relationship: af60cea9-1d4a-4561-8458-f91085a4789f
+			defaultHierarchy: LocalDateTable_89a8db44-d9f6-402c-809f-e133b75ec0fb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column phone
+		dataType: int64
+		formatString: 0
+		lineageTag: d1eaea9a-e2b6-415d-a2a9-053790a24d58
+		summarizeBy: sum
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 19619521-5187-4964-82a8-725f8fbb45b5
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: e6a7307c-6454-4002-b392-e04242135881
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: ed6f6eee-5beb-4db8-bec0-aa9655fdb8ad
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_tier
+		dataType: string
+		lineageTag: c9f52329-154f-4e1a-9b7c-9b11f301feca
+		summarizeBy: none
+		sourceColumn: loyalty_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ff23236-089b-4646-ac18-11cc827d65c5
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		variation Variation
+			isDefault
+			relationship: 8223304c-d792-4df2-93b2-f17ae8b95755
+			defaultHierarchy: LocalDateTable_af90e843-76bb-46a3-92f0-a688bd380093.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column full_location = dim_customers[city] & ", Egypt"
+		dataType: string
+		lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+		dataCategory: City
+		summarizeBy: none
+
+	column latitude =
+			SWITCH(
+				dim_customers[city],
+				"Cairo", 30.0444,
+				"Giza", 30.0131,
+				"Alexandria", 31.2001,
+				"Mansoura", 31.0409,
+				"Hurghada", 27.2579,
+				"Tanta", 30.7865,
+				"Suez", 29.9668,
+				"Aswan", 24.0889,
+				"Ismailia", 30.5965,
+				"Port Said", 31.2653,
+				"Zagazig", 30.5877,
+				"Luxor", 25.6872,
+				"Sharm El Sheikh", 27.9158,
+				30.0444
+			)
+		dataType: double
+		lineageTag: b2c3d4e5-f6a7-8901-bcde-f12345678901
+		dataCategory: Latitude
+		summarizeBy: none
+
+	column longitude =
+			SWITCH(
+				dim_customers[city],
+				"Cairo", 31.2357,
+				"Giza", 31.2089,
+				"Alexandria", 29.9187,
+				"Mansoura", 31.3785,
+				"Hurghada", 33.8116,
+				"Tanta", 31.0004,
+				"Suez", 32.5498,
+				"Aswan", 32.8998,
+				"Ismailia", 32.2715,
+				"Port Said", 32.3019,
+				"Zagazig", 31.5020,
+				"Luxor", 32.6396,
+				"Sharm El Sheikh", 34.3299,
+				31.2357
+			)
+		dataType: double
+		lineageTag: c3d4e5f6-a7b8-9012-cdef-123456789012
+		dataCategory: Longitude
+		summarizeBy: none
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "dim_customers.csv")),
+				    #"dim_customers csv" = #"Filtered Rows"{[Name="dim_customers.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"dim_customers csv",[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", type text}, {"full_name", type text}, {"gender", type text}, {"birth_date", type text}, {"phone", Int64.Type}, {"email", type text}, {"city", type text}, {"region", type text}, {"loyalty_tier", type text}, {"registration_date", type date}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"customer_id"}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Removed Duplicates",{{"gender", Text.Proper, type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Capitalized Each Word", {{"birth_date", type date}}, "en-GB"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type with Locale","","No Email",Replacer.ReplaceValue,{"email"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

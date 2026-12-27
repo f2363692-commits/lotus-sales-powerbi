@@ -1,0 +1,87 @@
+table dim_stores
+	lineageTag: 6dd8f69d-4d14-4823-aeaa-282993657ce8
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 86332b45-1c43-4fae-ae08-cfca6853dba5
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 2681614f-d6e6-4980-8b8e-4389c9a37a58
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 142e5e89-3945-4951-8907-98880c082d3f
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: a3e9c7a8-4dd1-4e07-8e59-9294866ed238
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 088bbb32-f29d-40c9-88d2-ee613f9d9dbb
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column opening_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f962cd1-fbc2-46be-8603-2e6ac256bdd2
+		summarizeBy: sum
+		sourceColumn: opening_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column size_sqm
+		dataType: int64
+		formatString: 0
+		lineageTag: e8eb78aa-6de9-4c9a-a208-568cb47aa836
+		summarizeBy: sum
+		sourceColumn: size_sqm
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 09b0aa37-4c56-4781-a021-6994872d568b
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_stores = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "dim_stores.csv")),
+				    #"dim_stores csv" = #"Filtered Rows"{[Name="dim_stores.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"dim_stores csv",[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"store_id", Int64.Type}, {"store_name", type text}, {"city", type text}, {"district", type text}, {"region", type text}, {"opening_year", Int64.Type}, {"size_sqm", Int64.Type}, {"store_type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

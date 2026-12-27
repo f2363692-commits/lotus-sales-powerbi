@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "Card_ProfitMargin",
+  "position": {
+    "x": 920,
+    "y": 72,
+    "width": 175,
+    "height": 78,
+    "z": 0,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_orders"
+                    }
+                  },
+                  "Property": "هامش الربح %"
+                }
+              },
+              "queryRef": "fact_orders.هامش الربح %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

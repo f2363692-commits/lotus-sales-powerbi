@@ -1,0 +1,117 @@
+table dim_products
+	lineageTag: da3b9331-dec1-4680-bb79-8b9eb138fa69
+
+	column product_id
+		dataType: string
+		lineageTag: 3a39a0d7-c843-4712-9942-180d67dc7ccb
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 672d3a32-62d1-4d38-8268-8081291680ad
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 66aa0aa7-a9ba-4f9e-ae50-cd3c5269f83a
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 4bc213bf-769b-4eb4-a44b-f9a6cabdf4b4
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: int64
+		formatString: 0
+		lineageTag: 98db6904-70d8-451d-a580-d9585f4824b7
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: e300e116-1657-4804-b6e2-d92a9b596df7
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: bf284919-b526-4bcc-b531-1d87de7cbcf6
+		summarizeBy: none
+		sourceColumn: stock_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: df615451-22d2-49f2-82af-fc030eefe0fa
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 728c275e-c82d-45ca-b6a6-9b77c8e5f69e
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: 9cb45a01-54ff-4ac1-9659-cee772be7dd8
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column size
+		dataType: string
+		lineageTag: a33c7d5a-7f83-4abf-99bd-64719444d463
+		summarizeBy: none
+		sourceColumn: size
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "dim_products.csv")),
+				    #"dim_products csv" = #"Filtered Rows"{[Name="dim_products.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"dim_products csv",[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"product_id", type text}, {"product_name_raw", type text}, {"category", type text}, {"subcategory", type text}, {"brand", type text}, {"unit_price_text", type text}, {"unit_price", Int64.Type}, {"unit_cost", Int64.Type}, {"stock_qty", Int64.Type}, {"is_active", Int64.Type}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"unit_price_text"}),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Removed Columns", "product_name_raw", Splitter.SplitTextByDelimiter("|", QuoteStyle.Csv), {"product_name_raw.1", "product_name_raw.2", "product_name_raw.3"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"product_name_raw.1", type text}, {"product_name_raw.2", type text}, {"product_name_raw.3", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type1",{{"product_name_raw.1", "product_name"}, {"product_name_raw.2", "color"}, {"product_name_raw.3", "size"}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Renamed Columns",{{"size", Text.Trim, type text}, {"color", Text.Trim, type text}, {"product_name", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

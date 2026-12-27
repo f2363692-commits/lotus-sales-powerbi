@@ -1,0 +1,314 @@
+table fact_orders
+	lineageTag: cb048e4a-85e6-4d81-84ac-ee34a31b1eff
+
+	measure 'Total Orders' = COUNTROWS('fact_orders')
+		formatString: #,##0
+		displayFolder: Core Financials
+		lineageTag: f7b7843d-e644-407c-9b97-8ca202a623db
+
+	measure 'Total Revenue' = SUM('fact_orders'[total_revenue])
+		formatString: #,##0.00 EGP
+		displayFolder: Core Financials
+		lineageTag: fa258dce-6848-410f-8ed9-e85cd2aba6d6
+
+	measure 'Total Cost' = SUM('fact_orders'[total_cost])
+		formatString: #,##0.00 EGP
+		displayFolder: Core Financials
+		lineageTag: 229bdb44-812b-4fee-9d15-40912dcdd7ca
+
+	measure 'Gross Profit' = [Total Revenue] - [Total Cost]
+		formatString: #,##0.00 EGP
+		displayFolder: Core Financials
+		lineageTag: 7fdc8b4c-b943-4960-857a-d52b1189c48b
+
+	measure 'Profit Margin %' = DIVIDE([Gross Profit], [Total Revenue], 0)
+		formatString: 0.0%
+		displayFolder: Core Financials
+		lineageTag: 31d33811-3110-420f-ab5a-4ebb52600000
+
+	measure 'Total Returned Amount' = SUM('fact_returns'[return_amount])
+		formatString: #,##0.00 EGP
+		displayFolder: Returns
+		lineageTag: 65061620-ca29-4086-ae73-52c26ee68c57
+
+	measure 'Return Rate %' = DIVIDE([Total Returned Amount], [Total Revenue], 0)
+		formatString: 0.0%
+		displayFolder: Returns
+		lineageTag: 04dbf093-579e-40df-8e9a-da0d33ab5218
+
+	measure 'Net Revenue' = [Total Revenue] - COALESCE([Total Returned Amount], 0)
+		formatString: #,##0.00 EGP
+		displayFolder: Core Financials
+		lineageTag: 60858b93-2195-43a3-94be-0d0a3ff7ef14
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: #,##0.00 EGP
+		displayFolder: Core Financials
+		lineageTag: e4206eff-06d1-438b-b89e-bf6566928a49
+
+	measure 'Total Customers' = DISTINCTCOUNT('fact_orders'[customer_id])
+		formatString: #,##0
+		displayFolder: Customers
+		lineageTag: d75c6882-b341-4d58-9e52-9c3819cae144
+
+	measure 'Total Quantity Sold' = SUM('fact_order_details'[quantity])
+		formatString: #,##0
+		displayFolder: Sales Volume
+		lineageTag: 4173b832-1f61-4234-9fc3-f4a8e6c66183
+
+	measure 'Revenue LY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: #,##0.00 EGP
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 5c2b2ddc-7e48-4b58-8801-bb7eab03a5b3
+
+	measure 'Revenue YoY Growth %' = DIVIDE([Total Revenue] - [Revenue LY], [Revenue LY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 51188840-f617-436c-a985-82e636be4506
+
+	measure 'Profit LY' = CALCULATE([Gross Profit], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: #,##0.00 EGP
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 0fc9c284-6424-47dc-9a6f-67acb0a6e3ad
+
+	measure 'Profit YoY Growth %' = DIVIDE([Gross Profit] - [Profit LY], [Profit LY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: f34961ad-c7e0-4b6e-aef0-71d7c53c023a
+
+	measure 'Orders LY' = CALCULATE([Total Orders], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: #,##0
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 919bc583-5607-4aca-9f59-8c17be5d42bd
+
+	measure 'Orders YoY Growth %' = DIVIDE([Total Orders] - [Orders LY], [Orders LY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 5e3fdf6c-d8c3-4791-ae08-24bf60f2976e
+
+	measure 'Cost LY' = CALCULATE([Total Cost], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: #,##0.00 EGP
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: b08b87ce-842b-4d47-9e78-6c98dfd7b2e7
+
+	measure 'Cost YoY Growth %' = DIVIDE([Total Cost] - [Cost LY], [Cost LY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 8774f4f6-f20a-47b2-ab91-1a12802fe912
+
+	measure 'Net Revenue LY' = CALCULATE([Net Revenue], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: #,##0.00 EGP
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 92f484b6-5384-416b-aff7-2a5099ec33d2
+
+	measure 'Net Revenue YoY Growth %' = DIVIDE([Net Revenue] - [Net Revenue LY], [Net Revenue LY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 65f90ae0-9e40-4f90-8463-8c6abb3848da
+
+	measure 'AOV LY' = CALCULATE([Average Order Value], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: #,##0.00 EGP
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 4fae1321-d9eb-4000-b949-cd8709741c4f
+
+	measure 'AOV YoY Growth %' = DIVIDE([Average Order Value] - [AOV LY], [AOV LY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: b7336d45-70ff-44c8-8b91-12b089401404
+
+	measure 'Profit Margin LY' = CALCULATE([Profit Margin %], SAMEPERIODLASTYEAR('dim_date'[full_date]))
+		formatString: 0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 5e85af72-23e0-4dd2-8d5b-c09e3b5b88e3
+
+	measure 'Profit Margin YoY Diff %' = [Profit Margin %] - [Profit Margin LY]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence (YoY)
+		lineageTag: 031637c1-e219-4da8-9945-734f3e68f0a5
+
+	measure 'Total Return Transactions' = COUNTROWS('fact_returns')
+		formatString: #,##0
+		displayFolder: Returns
+		lineageTag: d7495e33-1e00-4ff5-b3e8-df8b035a471d
+
+	measure 'إجمالي الطلبات' = COUNTROWS('fact_orders')
+		formatString: #,##0
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: c7716e07-4bf4-457f-8e0e-2b7ad0bb8905
+
+	measure 'إجمالي الإيرادات' = SUM('fact_orders'[total_revenue])
+		formatString: #,##0.00 EGP
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: 1e802047-d6a7-4af8-9922-33e08605f302
+
+	measure 'إجمالي التكاليف' = SUM('fact_orders'[total_cost])
+		formatString: #,##0.00 EGP
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: 6b71ce1f-1c46-468b-93d7-cc2e375512f6
+
+	measure 'إجمالي الأرباح' = [إجمالي الإيرادات] - [إجمالي التكاليف]
+		formatString: #,##0.00 EGP
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: 8492eff6-2b92-49e9-b0f1-414179b85547
+
+	measure 'هامش الربح %' = DIVIDE([إجمالي الأرباح], [إجمالي الإيرادات], 0)
+		formatString: 0.0%
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: f4d0444b-0450-48cf-9cf6-a94ed5fc4d81
+
+	measure 'صافي الإيرادات' = [إجمالي الإيرادات] - COALESCE([إجمالي المرتجعات], 0)
+		formatString: #,##0.00 EGP
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: bbc31889-bb46-48f9-a4bd-b57ae5da1c6e
+
+	measure 'متوسط قيمة الطلب' = DIVIDE([إجمالي الإيرادات], [إجمالي الطلبات], 0)
+		formatString: #,##0.00 EGP
+		displayFolder: المؤشرات المالية الأساسية
+		lineageTag: 6de622e6-d984-431a-8846-26f6c4c80353
+
+	measure 'إجمالي المرتجعات' = SUM('fact_returns'[return_amount])
+		formatString: #,##0.00 EGP
+		displayFolder: المرتجعات
+		lineageTag: ba9ad73f-d33a-4384-9e84-26f81a9ce2c8
+
+	measure 'نسبة المرتجعات %' = DIVIDE([إجمالي المرتجعات], [إجمالي الإيرادات], 0)
+		formatString: 0.0%
+		displayFolder: المرتجعات
+		lineageTag: fba751c0-082a-4fb4-813c-a2903977088f
+
+	measure 'عدد المرتجعات' = COUNTROWS('fact_returns')
+		formatString: #,##0
+		displayFolder: المرتجعات
+		lineageTag: 4c1e35ca-1af5-47e4-8852-6c91a3df70a0
+
+	measure 'إجمالي عدد العملاء' = DISTINCTCOUNT('fact_orders'[customer_id])
+		formatString: #,##0
+		displayFolder: العملاء
+		lineageTag: b6ae0fc6-872a-43d8-ae0a-4b2d18cebb79
+
+	measure 'إجمالي الكمية المباعة' = SUM('fact_order_details'[quantity])
+		formatString: #,##0
+		displayFolder: حجم المبيعات
+		lineageTag: 4f58c199-5b08-46fd-87da-ff00f56004d2
+
+	measure 'نمو الإيرادات السنوي' = DIVIDE([إجمالي الإيرادات] - CALCULATE([إجمالي الإيرادات], SAMEPERIODLASTYEAR('dim_date'[full_date])), CALCULATE([إجمالي الإيرادات], SAMEPERIODLASTYEAR('dim_date'[full_date])), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: مقارنات النمو السنوي
+		lineageTag: be0b1e66-99d8-476a-a2a5-89c968e9b021
+
+	measure 'نمو الأرباح السنوي' = DIVIDE([إجمالي الأرباح] - CALCULATE([إجمالي الأرباح], SAMEPERIODLASTYEAR('dim_date'[full_date])), CALCULATE([إجمالي الأرباح], SAMEPERIODLASTYEAR('dim_date'[full_date])), 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: مقارنات النمو السنوي
+		lineageTag: 0650f95a-dc92-46a1-9a10-d00412b641fd
+
+	column order_id
+		dataType: string
+		lineageTag: 43384e09-f56f-4209-a614-cb8998ca867d
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af6e0ade-6338-4cf2-99d2-d40223405ea9
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 96f3836f-617a-464f-8bf2-6a170f16f513
+			defaultHierarchy: LocalDateTable_aac063c3-c080-456e-a666-301ed3e091f5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b6abdff4-8aad-4034-b871-79504e193613
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: ce56751a-e46c-4aab-887a-95f80ae0d035
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cb540aca-8422-4da5-bda0-d80928514b97
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: string
+		lineageTag: e8e20d7c-db0b-4a1a-b94c-6bbbccf314eb
+		summarizeBy: none
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: a23ad7ab-c13a-4cc4-808e-c2805d47c3fb
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 2de66fbd-7a6e-4ede-8ebc-d08ebc2a0b8a
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_revenue
+		dataType: double
+		lineageTag: 47f939f2-26d7-4cb1-8e15-6ddd05b91dca
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 619c702c-a5d9-4479-985a-bc677997bd1d
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_orders = m
+		mode: import
+		source =
+				let
+				    Source = #"Lotus dataset",
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([Name] = "fact_orders_2022_2023.csv")),
+				    #"fact_orders_2022_2023 csv" = #"Filtered Rows"{[Name="fact_orders_2022_2023.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"fact_orders_2022_2023 csv",[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"order_id", type text}, {"order_date", type date}, {"date_id", Int64.Type}, {"customer_id", type text}, {"store_id", Int64.Type}, {"employee_id", type text}, {"payment_method", type text}, {"order_status", type text}, {"total_revenue", type number}, {"total_cost", Int64.Type}}),
+				    #"Appended Query" = Table.Combine({#"Changed Type", fact_orders_2024})
+				in
+				    #"Appended Query"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

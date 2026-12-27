@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Lotus dataset","dim_customers","dim_date","dim_employees","dim_products","dim_stores","fact_orders","fact_orders_2024","fact_order_details","fact_returns"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table DateTableTemplate_8ff6d4b2-0270-4d84-8ff2-3de51598949a
+ref table dim_customers
+ref table LocalDateTable_af90e843-76bb-46a3-92f0-a688bd380093
+ref table dim_date
+ref table LocalDateTable_a4894c36-551c-4af9-a649-579fd9a6040a
+ref table dim_employees
+ref table dim_products
+ref table dim_stores
+ref table fact_order_details
+ref table fact_returns
+ref table LocalDateTable_aa962749-9c0a-4985-b268-f4d32a891d85
+ref table fact_orders
+ref table LocalDateTable_aac063c3-c080-456e-a666-301ed3e091f5
+ref table LocalDateTable_ab405bee-11eb-49b5-a937-2c3c33d43717
+ref table LocalDateTable_89a8db44-d9f6-402c-809f-e133b75ec0fb
+
+ref cultureInfo en-US
+

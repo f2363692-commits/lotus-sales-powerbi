@@ -1,0 +1,66 @@
+relationship 8223304c-d792-4df2-93b2-f17ae8b95755
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.registration_date
+	toColumn: LocalDateTable_af90e843-76bb-46a3-92f0-a688bd380093.Date
+
+relationship 57417ab1-9747-4891-9df1-421e95f69504
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.full_date
+	toColumn: LocalDateTable_a4894c36-551c-4af9-a649-579fd9a6040a.Date
+
+relationship e5b8880a-8442-4d11-8b05-a53de45a956c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_returns.return_date
+	toColumn: LocalDateTable_aa962749-9c0a-4985-b268-f4d32a891d85.Date
+
+relationship AutoDetected_220346df-e440-403a-a82f-0b019d53457b
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_order_details.product_id
+	toColumn: dim_products.product_id
+
+relationship 96f3836f-617a-464f-8bf2-6a170f16f513
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_orders.order_date
+	toColumn: LocalDateTable_aac063c3-c080-456e-a666-301ed3e091f5.Date
+
+relationship d51f4acd-3420-48cc-9672-602476e7c77a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_employees.hire_date
+	toColumn: LocalDateTable_ab405bee-11eb-49b5-a937-2c3c33d43717.Date
+
+relationship AutoDetected_223851d5-4077-4135-9ec1-a704dce3fe7f
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_orders.date_id
+	toColumn: dim_date.date_id
+
+relationship AutoDetected_f4e79c55-b397-40b1-b932-abb89e828251
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_orders.store_id
+	toColumn: dim_stores.store_id
+
+relationship AutoDetected_26b66a63-1fe9-4cfe-a39e-a4833be9cdb2
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_order_details.order_id
+	toColumn: fact_orders.order_id
+
+relationship AutoDetected_dd192360-3ef4-48d1-9961-908bdb3f59f9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_returns.order_id
+	toColumn: fact_orders.order_id
+
+relationship af60cea9-1d4a-4561-8458-f91085a4789f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customers.birth_date
+	toColumn: LocalDateTable_89a8db44-d9f6-402c-809f-e133b75ec0fb.Date
+
+relationship fact_orders_customer_id_dim_customers_customer_id
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_orders.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship fact_orders_employee_id_dim_employees_employee_id
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_orders.employee_id
+	toColumn: dim_employees.employee_id
+
